@@ -455,3 +455,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .mobile-menu { width: 100vw; }
 .mobile-menu nav { align-content: start; margin-block: clamp(32px, 7vh, 65px) 24px; }
 @media (max-width: 900px) { #moment-label { top: -5%; } }
+
+.art-story { clip-path: inset(0 0 13% 0); }
+.art-story-note { top: calc(17.7% - 45px); clip-path: inset(85% 0 0); }
+@media (max-width: 900px) {
+  .art-story-note { top: calc(9.7% - clamp(48px, 16vw, 80px)); }
+}
