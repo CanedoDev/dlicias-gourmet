@@ -189,7 +189,8 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: 0.23 }).observe(insta);
 scheduleRotation();
 
-const bag = new Map();
+const store = window.Dlicias;
+let bag = store.loadCart();
 const bagCount = select("#bag-count");
 const bagItems = select("#bag-items");
 const bagOrder = select("#bag-order");
@@ -201,28 +202,38 @@ mobile.addEventListener("change", updateOrderPlaceholder);
 updateOrderPlaceholder();
 const products = selectAll(".product");
 function renderBag() {
-  const count = [...bag.values()].reduce((sum, item) => sum + item.quantity, 0);
+  const count = store.count(bag);
   bagCount.hidden = count === 0;
   bagCount.textContent = count;
   select(".open-bag").setAttribute("aria-label", count ? `Abrir sacola, ${count} itens` : "Abrir sacola");
   select("#bag-empty").hidden = count !== 0;
   bagOrder.hidden = count === 0;
   bagItems.replaceChildren();
-  bag.forEach(({ name, quantity }, id) => {
+  bag.forEach((line, index) => {
+    const { name } = store.findProduct(line.id);
     const row = document.createElement("li");
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "Remover";
     remove.setAttribute("aria-label", `Remover ${name}`);
     remove.addEventListener("click", () => {
-      bag.delete(id);
+      bag = bag.filter((_, i) => i !== index);
+      store.saveCart(bag);
       renderBag();
-      (bag.size ? select("button", bagItems) : select("#sacola [data-close]")).focus();
+      (bag.length ? select("button", bagItems) : select("#sacola [data-close]")).focus();
     });
-    row.append(`${quantity} × ${name} `, remove);
+    const format = line.format ? ` (${store.FORMATS[line.format].toLowerCase()})` : "";
+    row.append(`${line.qty} × ${name}${format} `, remove);
     bagItems.append(row);
   });
 }
+function reloadBag() {
+  bag = store.loadCart();
+  renderBag();
+}
+addEventListener("storage", (event) => { if (event.key === store.CART_KEY) reloadBag(); });
+addEventListener("pageshow", (event) => { if (event.persisted) reloadBag(); });
+renderBag();
 products.forEach((product) => {
   const output = select("output", product);
   selectAll("[data-quantity]", product).forEach((button) => {
@@ -231,10 +242,9 @@ products.forEach((product) => {
     });
   });
   select(".add", product).addEventListener("click", () => {
-    const id = product.dataset.product;
     const name = select("h3", product).textContent;
-    const quantity = (bag.get(id)?.quantity || 0) + Number(output.value);
-    bag.set(id, { name, quantity });
+    bag = store.addLine(store.loadCart(), { id: product.dataset.product, qty: Number(output.value) });
+    store.saveCart(bag);
     renderBag();
     notice.textContent = `${output.value} × ${name} na sacola.`;
     const button = select(".add", product);
@@ -256,12 +266,6 @@ selectAll("#menu a").forEach((link) => {
 });
 mobile.addEventListener("change", () => {
   if (!mobile.matches && select("#menu").open) select("#menu").close();
-});
-bagOrder.addEventListener("click", () => {
-  orderInput.value = [...bag.values()].map(({ name, quantity }) => `${quantity} × ${name}`).join(", ").slice(0, orderInput.maxLength);
-  select("#sacola").close();
-  orderInput.focus({ preventScroll: true });
-  select("#encomendas").scrollIntoView({ behavior: "instant" });
 });
 
 const searchInput = select("#search-input");

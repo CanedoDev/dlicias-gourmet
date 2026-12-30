@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Prévia da página de pedido da D’licias Gourmet: monte sua sacola e revise o pedido.">
+  <meta name="theme-color" content="#FFD04F">
+  <title>Fazer pedido · D’licias Gourmet</title>
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dynapuff-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fontes.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pedido.css">
+  <script defer src="catalogo.js"></script>
+  <script defer src="pedido.js"></script>
+</head>
+<body class="order-page">
+<a href="#conteudo" class="skip">Ir para o conteúdo</a>
+
+<header class="order-header">
+  <a href="index.html" class="brand"><img class="brand-img" src="assets/logo/logo-vinho.svg" alt="D’licias, voltar ao início" width="300" height="92"></a>
+  <nav aria-label="Navegação principal" class="order-nav">
+    <a href="index.html">Início</a>
+    <a href="index.html#casa">A casa</a>
+    <a href="#escolher" aria-current="page">Pedido</a>
+  </nav>
+  <button type="button" class="header-bag" id="header-bag" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Zm3 2V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="header-count" hidden></span></button>
+</header>
+
+<main id="conteudo">
+  <section class="order-hero">
+    <h1>Monte seu pedido</h1>
+    <p>Escolha, diga quando quer e revise. Três passos e pronto.</p>
+    <svg class="doodle" viewBox="0 0 120 70" fill="none" aria-hidden="true"><path d="M8 10c34-6 74 4 82 46m-15-9 15 11 10-17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <ol class="steps" aria-label="Etapas do pedido">
+      <li><button type="button" data-go="escolher"><b>1</b> Escolher</button></li>
+      <li><button type="button" data-go="dados"><b>2</b> Entrega e dados</button></li>
+      <li><button type="button" data-go="revisar"><b>3</b> Revisar</button></li>
+    </ol>
+  </section>
+
+  <noscript><p class="noscript">Para montar o pedido, ative o JavaScript ou fale com a gente pelo <a href="https://www.instagram.com/dlicias.gourmet/">Instagram</a>.</p></noscript>
+
+  <div class="order-layout container">
+    <div class="order-main">
+
+      <section data-view="escolher" aria-labelledby="choose-title">
+        <h2 id="choose-title" tabindex="-1">O que vai ser hoje?</h2>
+        <div class="finder">
+          <label for="product-search" class="sr-only">Buscar no cardápio</label>
+          <input id="product-search" type="search" placeholder="Buscar: morango, brigadeiro…" autocomplete="off">
+          <div class="chips" id="category-chips" role="group" aria-label="Categorias"></div>
+        </div>
+        <p class="result-count sr-only" id="result-count" role="status"></p>
+        <div class="product-list" id="product-list"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p id="empty-text"></p>
+          <p><a href="https://www.instagram.com/dlicias.gourmet/">Ver a vitrine no Instagram</a></p>
+          <button type="button" class="pill yellow" id="empty-action"></button>
+        </div>
+      </section>
+
+      <section data-view="dados" aria-labelledby="data-title" hidden>
+        <h2 id="data-title" tabindex="-1">Quando e como você quer?</h2>
+        <form id="order-data" novalidate>
+          <div class="error-box" id="error-box" tabindex="-1" hidden>
+            <p><strong>Falta só um detalhe:</strong></p>
+            <ul id="error-list"></ul>
+          </div>
+
+          <fieldset class="card" id="field-when">
+            <legend>Para quando?</legend>
+            <p class="hint" id="when-hint"></p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="when" value="hoje"><span><strong>Para hoje</strong><small>Conforme a vitrine, a confirmar</small></span></label>
+              <label class="choice"><input type="radio" name="when" value="encomenda"><span><strong>Encomenda</strong><small>Você escolhe a data</small></span></label>
+            </div>
+            <p class="field-error" data-error="when"></p>
+            <div class="field-row">
+              <div class="field" data-show="encomenda"><label for="field-date">Data</label><input type="date" id="field-date" name="date"><p class="field-error" data-error="date"></p></div>
+              <div class="field"><label for="field-time">Horário <em>(opcional)</em></label><input type="time" id="field-time" name="time"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card" id="field-receive">
+            <legend>Como receber?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="receive" value="retirada"><span><strong>Retirar na casa</strong><small>Carangola, Petrópolis · endereço em breve</small></span></label>
+              <label class="choice"><input type="radio" name="receive" value="entrega"><span><strong>Entrega</strong><small>Área e taxa a confirmar</small></span></label>
+            </div>
+            <p class="field-error" data-error="receive"></p>
+            <div class="address" data-show="entrega">
+              <div class="field wide"><label for="field-street">Rua</label><input id="field-street" name="street" maxlength="120" autocomplete="address-line1"><p class="field-error" data-error="street"></p></div>
+              <div class="field"><label for="field-number">Número</label><input id="field-number" name="number" maxlength="12"><p class="field-error" data-error="number"></p></div>
+              <div class="field"><label for="field-district">Bairro</label><input id="field-district" name="district" maxlength="60" autocomplete="address-level3"><p class="field-error" data-error="district"></p></div>
+              <div class="field wide"><label for="field-complement">Complemento ou referência <em>(opcional)</em></label><input id="field-complement" name="complement" maxlength="80" autocomplete="address-line2"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Quem está pedindo?</legend>
+            <div class="field-row">
+              <div class="field"><label for="field-name">Nome</label><input id="field-name" name="name" maxlength="80" autocomplete="name"><p class="field-error" data-error="name"></p></div>
+              <div class="field"><label for="field-phone">Telefone com DDD</label><input id="field-phone" name="phone" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national"><p class="field-error" data-error="phone"></p></div>
+            </div>
+            <div class="field"><label for="field-extra">Recado para a loja <em>(opcional)</em></label><textarea id="field-extra" name="extra" maxlength="300" rows="3"></textarea></div>
+          </fieldset>
+
+          <div class="step-actions">
+            <button type="button" class="pill outline" data-go="escolher">Voltar</button>
+            <button type="submit" class="pill">Revisar pedido</button>
+          </div>
+        </form>
+      </section>
+
+      <section data-view="revisar" aria-labelledby="review-title" hidden>
+        <h2 id="review-title" tabindex="-1">Confira antes de enviar</h2>
+        <div class="card review-block">
+          <div class="review-head"><h3>Itens</h3><button type="button" class="link" data-go="escolher">Adicionar mais</button></div>
+          <ul class="cart-lines" data-cart-lines></ul>
+          <p class="total-row"><span>Total dos itens</span><strong data-total></strong></p>
+          <p class="hint">Preços provisórios, a confirmar.</p>
+        </div>
+        <div class="card review-block">
+          <div class="review-head"><h3>Entrega e dados</h3><button type="button" class="link" data-go="dados">Editar</button></div>
+          <dl id="review-data"></dl>
+        </div>
+
+        <div class="card send-block">
+          <h3>Pronto para enviar</h3>
+          <p id="send-explain">O WhatsApp da loja ainda não foi cadastrado nesta prévia, então nada é enviado automaticamente. Copie o pedido e fale com a gente pelo Instagram.</p>
+          <label for="order-preview" class="sr-only">Texto do pedido</label>
+          <textarea id="order-preview" readonly rows="12"></textarea>
+          <div class="step-actions">
+            <a class="pill" id="send-whatsapp" target="_blank" rel="noopener" hidden>Abrir no WhatsApp</a>
+            <button type="button" class="pill" id="copy-text">Copiar pedido</button>
+            <a class="pill outline" href="https://www.instagram.com/dlicias.gourmet/" target="_blank" rel="noopener">Abrir Instagram</a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <button type="button" class="link" id="new-order">Esvaziar sacola e começar outro</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="cart-panel" aria-labelledby="cart-title">
+      <h2 id="cart-title">Sua sacola</h2>
+      <p class="cart-empty" data-cart-empty>Ainda está vazia. Escolha um item da vitrine.</p>
+      <ul class="cart-lines" data-cart-lines></ul>
+      <p class="total-row"><span>Total dos itens</span><strong data-total></strong></p>
+      <p class="hint">Preços provisórios. Taxa de entrega à parte, a confirmar.</p>
+      <button type="button" class="pill wide" data-next></button>
+    </aside>
+  </div>
+</main>
+
+<div class="cart-bar" id="cart-bar" hidden>
+  <button type="button" class="cart-bar-open" id="bar-open"><span id="bar-count"></span><strong data-total></strong><u>Ver sacola</u></button>
+  <button type="button" class="pill" data-next></button>
+</div>
+
+<footer class="order-footer">
+  <small>© 2026 D’licias Gourmet · Prévia: preços, fotos e endereço provisórios</small>
+  <button type="button" class="link" id="open-privacy">Privacidade</button>
+  <small>Feito por Canedo</small>
+</footer>
+
+<div class="toast" id="toast" hidden>
+  <span id="toast-text"></span>
+  <button type="button" id="toast-action" hidden></button>
+</div>
+<div class="sr-only" id="notice" role="status"></div>
+
+<dialog id="item-dialog" class="sheet" aria-labelledby="item-title">
+  <form id="item-form" novalidate>
+    <button type="button" class="sheet-close" data-close aria-label="Fechar">✕</button>
+    <img id="item-photo" alt="" width="430" height="360">
+    <h2 id="item-title"></h2>
+    <p id="item-label" class="hint"></p>
+    <fieldset id="item-formats">
+      <legend>Como você quer?</legend>
+      <div class="choices" id="format-options"></div>
+      <p class="field-error" id="format-error" role="alert"></p>
+    </fieldset>
+    <div class="field" id="size-field" hidden><label for="item-size" id="size-label"></label><input id="item-size" inputmode="numeric" maxlength="30"></div>
+    <div class="field" id="message-field" hidden><label for="item-message">Escrita no bolo <em>(opcional, a confirmar)</em></label><input id="item-message" maxlength="60" placeholder="Ex.: Parabéns, Ana"></div>
+    <div class="field"><label for="item-note">Observação <em>(opcional)</em></label><input id="item-note" maxlength="140" placeholder="Alergia ou preferência"></div>
+    <div class="sheet-actions">
+      <div class="stepper" role="group" aria-label="Quantidade">
+        <button type="button" data-step="-1" aria-label="Diminuir quantidade">−</button>
+        <output id="item-qty">1</output>
+        <button type="button" data-step="1" aria-label="Aumentar quantidade">+</button>
+      </div>
+      <button type="submit" class="pill" id="item-submit">Adicionar à sacola</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cart-dialog" class="sheet" aria-labelledby="cart-dialog-title">
+  <button type="button" class="sheet-close" data-close aria-label="Fechar sacola">✕</button>
+  <h2 id="cart-dialog-title">Sua sacola</h2>
+  <p class="cart-empty" data-cart-empty>Ainda está vazia. Escolha um item da vitrine.</p>
+  <ul class="cart-lines" data-cart-lines></ul>
+  <p class="total-row"><span>Total dos itens</span><strong data-total></strong></p>
+  <p class="hint">Preços provisórios. Taxa de entrega à parte, a confirmar.</p>
+  <button type="button" class="pill wide" data-next></button>
+</dialog>
+
+<dialog id="privacy-dialog" class="sheet" aria-labelledby="privacy-title">
+  <button type="button" class="sheet-close" data-close aria-label="Fechar">✕</button>
+  <h2 id="privacy-title">Privacidade</h2>
+  <p>Esta prévia não envia nem coleta dados. A sacola fica salva neste navegador. Nome, telefone e endereço ficam só enquanto esta aba estiver aberta. A política definitiva será incluída antes da publicação oficial.</p>
+</dialog>
+</body>
+</html>

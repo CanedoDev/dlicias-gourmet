@@ -239,6 +239,7 @@ html:has(.mobile-menu[open]) { scrollbar-gutter: auto; }
 .dialog-close { position: absolute !important; right: 5px; top: 5px; }
 .small-dialog input { width: 100%; padding: 10px 14px; border: 1px solid var(--wine); border-radius: 999px; background: white; }
 .small-dialog ul { padding-left: 20px; }
+#bag-order { margin-top: 14px; }
 .small-dialog li { margin-block: 6px; }
 .small-dialog li button { border: none; background: transparent; text-decoration: underline; }
 

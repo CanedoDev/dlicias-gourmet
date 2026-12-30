@@ -11,6 +11,7 @@
   <link rel="preload" href="assets/fonts/dynapuff-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fontes.css">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="catalogo.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -19,7 +20,7 @@
   <section class="hero" data-variant="morango" id="inicio" aria-label="Destaques da vitrine">
     <header class="header">
       <a href="#inicio" class="brand"><img class="brand-img dark" src="assets/logo/logo-vinho.svg" alt="D’licias Confeitaria e Cafeteria" width="300" height="92"><img class="brand-img light" src="assets/logo/logo-creme.svg" alt="D’licias Confeitaria e Cafeteria" width="300" height="92"></a>
-      <nav aria-label="Navegação principal" class="desktop-nav"><a class="category-link" href="#cardapio" data-category="bolos">BOLOS</a><a class="category-link" href="#cardapio" data-category="doces">DOCES</a><a class="category-link" href="#cardapio" data-category="salgados">SALGADOS</a><a class="category-link" href="#cardapio" data-category="cafes">CAFÉ</a><a href="#casa">A CASA</a><a href="#encomendas">ENCOMENDAS</a></nav>
+      <nav aria-label="Navegação principal" class="desktop-nav"><a class="category-link" href="#cardapio" data-category="bolos">BOLOS</a><a class="category-link" href="#cardapio" data-category="doces">DOCES</a><a class="category-link" href="#cardapio" data-category="salgados">SALGADOS</a><a class="category-link" href="#cardapio" data-category="cafes">CAFÉ</a><a href="#casa">A CASA</a><a href="#encomendas">ENCOMENDAS</a><a href="pedido.html">PEDIDO</a></nav>
       <div class="header-tools">
         <button class="open-search" type="button" data-dialog="busca" aria-label="Buscar no cardápio"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 15.5 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="open-bag" type="button" data-dialog="sacola" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Zm3 2V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="bag-count" hidden></span></button>
@@ -182,7 +183,7 @@
       <div><h2>Passa aqui,<br> senta um pouco</h2><address>Carangola, Petrópolis · RJ<br>Endereço em breve</address></div>
       <div class="footer-nav">
         <nav aria-label="Cardápio no rodapé"><a class="category-link" href="#cardapio" data-category="bolos">BOLOS E TORTAS</a><a class="category-link" href="#cardapio" data-category="doces">DOCES</a><a class="category-link" href="#cardapio" data-category="salgados">SALGADOS</a><a class="category-link" href="#cardapio" data-category="cafes">CAFÉ</a></nav>
-        <nav aria-label="D’licias no rodapé"><a href="#casa">A casa</a><a href="#encomendas">Encomendas</a><button type="button" data-dialog="perguntas">Perguntas <span>frequentes</span></button><a href="https://www.instagram.com/dlicias.gourmet/">Fale com a gente</a></nav>
+        <nav aria-label="D’licias no rodapé"><a href="#casa">A casa</a><a href="pedido.html">Fazer pedido</a><a href="#encomendas">Encomendas</a><button type="button" data-dialog="perguntas">Perguntas <span>frequentes</span></button><a href="https://www.instagram.com/dlicias.gourmet/">Fale com a gente</a></nav>
         <a class="pill" href="#encomendas">Encomendar</a><a class="pill yellow" href="https://www.instagram.com/dlicias.gourmet/">Instagram</a>
       </div>
       <img class="footer-logo" src="assets/logo/logo-rodape.svg" alt="D’licias Confeitaria e Cafeteria" width="1140" height="345" loading="lazy">
@@ -193,7 +194,7 @@
 
 <dialog id="menu" class="mobile-menu" aria-label="Menu">
   <div class="menu-top"><a href="#inicio"><img class="brand-img light" src="assets/logo/logo-menu.svg" alt="D’licias Confeitaria e Cafeteria" width="300" height="92"></a><button type="button" data-close aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-  <nav aria-label="Navegação móvel"><a class="category-link" href="#cardapio" data-category="bolos">Bolos</a><a class="category-link" href="#cardapio" data-category="doces">Doces</a><a class="category-link" href="#cardapio" data-category="salgados">Salgados</a><a class="category-link" href="#cardapio" data-category="cafes">Café</a><a href="#casa">A casa</a></nav>
+  <nav aria-label="Navegação móvel"><a class="category-link" href="#cardapio" data-category="bolos">Bolos</a><a class="category-link" href="#cardapio" data-category="doces">Doces</a><a class="category-link" href="#cardapio" data-category="salgados">Salgados</a><a class="category-link" href="#cardapio" data-category="cafes">Café</a><a href="#casa">A casa</a><a href="pedido.html">Pedido</a></nav>
   <p>Carangola, Petrópolis · RJ<br><a href="https://www.instagram.com/dlicias.gourmet/">@dlicias.gourmet</a></p>
   <a class="pill" href="#encomendas">Encomendar</a>
 </dialog>
@@ -205,7 +206,7 @@
 <dialog id="sacola" class="small-dialog" aria-labelledby="bag-title">
   <button type="button" class="dialog-close" data-close aria-label="Fechar sacola"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <h2 id="bag-title">Sua sacola</h2><p id="bag-empty">Sua sacola está vazia.</p><ul id="bag-items"></ul>
-  <button type="button" class="pill" id="bag-order" hidden>Preparar encomenda</button>
+  <a class="pill" id="bag-order" href="pedido.html" hidden>Montar pedido</a>
 </dialog>
 <dialog id="perguntas" class="small-dialog" aria-labelledby="faq-title">
   <button type="button" class="dialog-close" data-close aria-label="Fechar perguntas"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -213,7 +214,7 @@
 </dialog>
 <dialog id="privacidade" class="small-dialog" aria-labelledby="privacy-title">
   <button type="button" class="dialog-close" data-close aria-label="Fechar política de privacidade"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <h2 id="privacy-title">Política de privacidade</h2><p>A política definitiva será incluída quando o site sair da fase de prévia. Os dados que você digita na encomenda ficam nesta página.</p>
+  <h2 id="privacy-title">Política de privacidade</h2><p>A política definitiva será incluída quando o site sair da fase de prévia. Os dados que você digita não são enviados. A sacola fica salva neste navegador.</p>
 </dialog>
 <div class="sr-only" id="notice" role="status"></div>
 </body>
