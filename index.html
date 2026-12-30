@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Prévia da D’licias Gourmet, confeitaria e cafeteria artesanal em Carangola, Petrópolis.">
+  <meta name="theme-color" content="#F593BA">
+  <title>D’licias Gourmet · Confeitaria e Cafeteria</title>
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dynapuff-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fontes.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a href="#conteudo" class="skip">Ir para o conteúdo</a>
+<main id="conteudo">
+  <section class="hero" data-variant="morango" id="inicio" aria-label="Destaques da vitrine">
+    <header class="header">
+      <a href="#inicio" class="brand"><img class="brand-img dark" src="assets/logo/logo-vinho.svg" alt="D’licias Confeitaria e Cafeteria" width="300" height="92"><img class="brand-img light" src="assets/logo/logo-creme.svg" alt="D’licias Confeitaria e Cafeteria" width="300" height="92"></a>
+      <nav aria-label="Navegação principal" class="desktop-nav"><a class="category-link" href="#cardapio" data-category="bolos">BOLOS</a><a class="category-link" href="#cardapio" data-category="doces">DOCES</a><a class="category-link" href="#cardapio" data-category="salgados">SALGADOS</a><a class="category-link" href="#cardapio" data-category="cafes">CAFÉ</a><a href="#casa">A CASA</a><a href="#encomendas">ENCOMENDAS</a></nav>
+      <div class="header-tools">
+        <button class="open-search" type="button" data-dialog="busca" aria-label="Buscar no cardápio"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 15.5 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="open-bag" type="button" data-dialog="sacola" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Zm3 2V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="bag-count" hidden></span></button>
+        <button class="open-menu" type="button" data-dialog="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+    <div class="hero-scene">
+      <h1 id="hero-title" aria-live="polite">Morango</h1>
+      <img id="hero-photo" class="hero-photo" src="assets/fotos-provisorias/hero-morango.webp" alt="Fatia de torta de morango no prato" width="1500" height="592" fetchpriority="high">
+      <picture class="official-art art-morango" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/mobile-capa-morango.svg"><img src="assets/desenhos/desktop-capa-morango.svg" alt="" loading="eager"></picture>
+      <picture class="official-art art-chocolate" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/chocolate-mobile.svg"><img src="assets/desenhos/chocolate-desktop.svg" alt="" loading="lazy"></picture>
+      <picture class="official-art art-cafe" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/cafe-mobile.svg"><img src="assets/desenhos/cafe-desktop.svg" alt="" loading="lazy"></picture>
+    </div>
+    <div class="hero-controls">
+      <p><span class="desktop-copy">Confeitaria e cafeteria artesanal<br> em Carangola, Petrópolis.</span><span class="mobile-copy">Confeitaria artesanal<br> em Carangola</span></p>
+      <div class="arrows hero-arrows"><button type="button" class="prev" data-hero-step="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H4m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" data-hero-step="1" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="hero-count" aria-live="polite">1 / 3</span></div>
+    </div>
+    <a href="#encomendas" class="hero-order"><span>Encomendar</span></a>
+  </section>
+
+  <section class="intro" aria-labelledby="intro-title">
+    <h2 id="intro-title">Doce de todo dia,<br> bolo de ocasião.</h2>
+    <p>Bolos, tortas, doces, salgados e um café bem tirado. Tudo artesanal, feito no dia, em Carangola, Petrópolis.</p>
+    <picture class="official-art art-intro" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/mobile-frase-editorial.svg"><img src="assets/desenhos/desktop-editorial.svg" alt="" loading="lazy"></picture>
+  </section>
+
+  <div class="vitrine">
+    <section class="favorites" aria-labelledby="favorite-title">
+      <h2 id="favorite-title">Queridinhos da vitrine</h2>
+      <picture class="official-art art-favorites" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/mobile-queridinhos.svg"><img src="assets/desenhos/desktop-queridinhos.svg" alt="" loading="lazy"></picture>
+      <div class="favorite-grid" role="region" aria-label="Produtos favoritos" tabindex="0"><article class="product blush" data-product="produto-morango">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-bolo-de-morango.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Bolo de morango</h3><p>Fatia ou inteiro <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Bolo de morango">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Bolo de morango">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article>
+<article class="product berry" data-product="produto-brigadeiro">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-brigadeiro.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Brigadeiro</h3><p>Caixa ou unidade <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Brigadeiro">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Brigadeiro">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article>
+<article class="product cream" data-product="produto-chocolate">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-bolo-de-chocolate.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Bolo de chocolate</h3><p>Fatia ou inteiro <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Bolo de chocolate">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Bolo de chocolate">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article></div>
+    </section>
+
+    <section class="statement" aria-labelledby="statement-title">
+      <h2 id="statement-title"><span class="sr-only">Ninguém lembra da terça-feira. Do bolo, todo mundo lembra.</span><span class="statement-desktop" aria-hidden="true"><span>Ninguém lembra</span><span>da terça-feira.</span><span>Do bolo, <img src="assets/fotos-provisorias/foto-frase-editorial.webp" alt="" width="222" height="124" loading="lazy"> todo</span><span>mundo lembra.</span></span><span class="statement-mobile" aria-hidden="true"><span>Ninguém</span><span>lembra da</span><span>terça-feira.</span><span>Do bolo, <img src="assets/fotos-provisorias/foto-frase-editorial.webp" alt="" width="222" height="124" loading="lazy"></span><span>todo mundo</span><span>lembra.</span></span></h2>
+      <picture class="official-art art-statement" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/mobile-frase-editorial.svg"><img src="assets/desenhos/desktop-editorial.svg" alt="" loading="lazy"></picture>
+    </section>
+  </div>
+
+  <section class="moments container" aria-labelledby="moments-title">
+    <div class="moments-copy"><h2 id="moments-title">Seu momento merece um D’licias</h2><p>Escolha a ocasião e a fatia certa sai da vitrine.</p>
+      <div class="moment-options" aria-label="Ocasiões"><button type="button" class="pill" data-moment="0" aria-pressed="true">Café da tarde</button><button type="button" class="pill" data-moment="1" aria-pressed="false">Aniversário</button><button type="button" class="pill" data-moment="2" aria-pressed="false">Vontade de doce</button><button type="button" class="pill" data-moment="3" aria-pressed="false">Presente</button><button type="button" class="pill" data-moment="4" aria-pressed="false">Lanche salgado</button><button type="button" class="pill" data-moment="5" aria-pressed="false">Visita em casa</button></div>
+    </div>
+    <div class="moment-art">
+      <div class="moment-wheel" aria-hidden="true">
+        <span class="wheel-slice selected" data-slice="0"><img src="assets/fotos-provisorias/fatia-cafe-da-tarde.webp" alt="" loading="lazy"></span>
+        <span class="wheel-slice" data-slice="1"><img src="assets/fotos-provisorias/fatia-aniversario.webp" alt="" loading="lazy"></span>
+        <span class="wheel-slice" data-slice="2"><img src="assets/fotos-provisorias/fatia-vontade-de-doce.webp" alt="" loading="lazy"></span>
+        <span class="wheel-slice" data-slice="3"><img src="assets/fotos-provisorias/fatia-presente.webp" alt="" loading="lazy"></span>
+        <span class="wheel-slice" data-slice="4"><img src="assets/fotos-provisorias/fatia-lanche-salgado.webp" alt="" loading="lazy"></span>
+        <span class="wheel-slice" data-slice="5"><img src="assets/fotos-provisorias/fatia-visita-em-casa.webp" alt="" loading="lazy"></span>
+        <div class="wheel-center"><img src="assets/logo/cupcake-ocasioes.svg" alt=""></div>
+      </div>
+      <span id="moment-label">Café da tarde</span>
+    </div>
+    <div class="moments-action"><a href="#cardapio" class="pill yellow category-link" id="moment-cta" data-category="cafes">Ver sugestões</a><picture class="official-art art-moments" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/mobile-ocasiao.svg"><img src="assets/desenhos/desktop-ocasiao.svg" alt="" loading="lazy"></picture></div>
+  </section>
+
+  <section id="cardapio" class="catalog container" aria-label="Cardápio">
+    <div class="category-tabs" aria-label="Categorias">
+      <button type="button" class="pill" data-category="bolos" aria-pressed="true">Bolos e tortas</button><button type="button" class="pill" data-category="doces" aria-pressed="false">Doces</button><button type="button" class="pill" data-category="salgados" aria-pressed="false">Salgados</button><button type="button" class="pill" data-category="cafes" aria-pressed="false">Cafés</button>
+    </div>
+    <picture class="official-art art-catalog" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/mobile-cardapio.svg"><img src="assets/desenhos/desktop-cardapio.svg" alt="" loading="lazy"></picture>
+    <div class="catalog-grid catalog-cakes" data-panel="bolos"><article class="product yellow" data-product="produto-red-velvet">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-red-velvet.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Red velvet</h3><p>Fatia ou inteiro <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Red velvet">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Red velvet">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article>
+<article class="product blush" data-product="produto-cenoura">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-bolo-de-cenoura.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Bolo de cenoura</h3><p>Fatia ou inteiro <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Bolo de cenoura">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Bolo de cenoura">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article>
+<article class="product rose" data-product="produto-frutas">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-chocolate-com-frutas.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Chocolate com frutas</h3><p>Inteiro, por encomenda <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Chocolate com frutas">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Chocolate com frutas">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article>
+<article class="product blush" data-product="produto-creme">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-morango-com-creme.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Morango com creme</h3><p>Inteiro, por encomenda <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Morango com creme">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Morango com creme">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article>
+<article class="product yellow" data-product="produto-fatia">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-fatia-de-frutas-vermelhas.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Fatia de frutas vermelhas</h3><p>Fatia <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Fatia de frutas vermelhas">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Fatia de frutas vermelhas">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article>
+<article class="product berry" data-product="produto-limao">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-torta-de-limao.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Torta de limão</h3><p>Fatia ou inteira <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Torta de limão">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Torta de limão">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article></div><div class="catalog-grid" data-panel="doces" hidden><article class="product berry" data-product="produto-brigadeiro">
+  <div class="product-photo"><img src="assets/fotos-provisorias/produto-brigadeiro.webp" alt="" width="430" height="360" loading="lazy"></div>
+  <div class="product-info"><h3>Brigadeiro</h3><p>Caixa ou unidade <strong>R$ 00,00</strong></p><div class="product-actions"><button type="button" data-quantity="-1" aria-label="Diminuir quantidade de Brigadeiro">−</button><output aria-live="polite">1</output><button type="button" data-quantity="1" aria-label="Aumentar quantidade de Brigadeiro">+</button><button type="button" class="pill add">Encomendar</button></div></div>
+</article></div><div class="catalog-grid" data-panel="salgados" hidden><p class="preview-empty">Salgados · consulte a vitrine <a href="https://www.instagram.com/dlicias.gourmet/">pelo Instagram</a>.</p></div><div class="catalog-grid" data-panel="cafes" hidden><p class="preview-empty">Cafés · consulte a vitrine <a href="https://www.instagram.com/dlicias.gourmet/">pelo Instagram</a>.</p></div>
+    <div class="catalog-controls"><div class="arrows catalog-arrows"><button type="button" class="prev" data-catalog-step="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H4m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" data-catalog-step="1" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button type="button" class="view-all" aria-expanded="false">Ver tudo</button></div>
+  </section>
+
+  <section id="casa" class="story container" aria-labelledby="story-title">
+    <picture class="official-art art-story" aria-hidden="true"><source media="(max-width: 900px)" srcset="assets/desenhos/mobile-a-casa.svg"><img src="assets/desenhos/desktop-a-casa.svg" alt="" loading="lazy"></picture>
+    <div class="story-visual"><img class="story-photo" src="assets/fotos-provisorias/casa-maos.webp" width="620" height="750" alt="Mãos decoram um bolo de morango" loading="lazy"><div class="story-coffee"><img src="assets/fotos-provisorias/casa-cafe.webp" alt="" width="320" height="320" loading="lazy"></div></div>
+    <div class="story-copy"><h2 id="story-title">Da nossa casa para a sua mesa</h2><p>A D’licias é uma confeitaria e cafeteria artesanal em Carangola, Petrópolis. O bolo, o doce e o salgado são feitos no dia, e sempre cabe um café para acompanhar.</p><p>Leve uma fatia, encomende a festa ou passe aqui e sente um pouco.</p><a href="#visitar" class="pill">Conheça a casa</a></div>
+  </section>
+
+  <section class="proof container" aria-label="Sobre a D’licias" tabindex="0">
+    <article><h3>Sob medida</h3><p>Você conta a ocasião, a gente cuida do bolo. Tudo combinado antes, direto com a gente.</p></article>
+    <article class="proof-rating"><h3>5,0</h3><p>É a nossa nota no Google. Obrigado a cada cliente que parou para contar como foi.</p></article>
+    <article><h3>No dia</h3><p>Tudo artesanal e feito no dia, do salgado do lanche ao bolo da festa.</p></article>
+    <article><h3>De verdade</h3><p>Ingredientes selecionados, sem atalho. Dá para sentir na primeira garfada.</p></article>
+  </section>
+
+  <section class="instagram" aria-labelledby="instagram-title">
+    <h2 id="instagram-title">Espia a vitrine no Insta</h2><p>Bolo saindo, café passando e o que tem de novo no balcão.</p>
+    <div class="insta-scene">
+      <div class="insta-deck" aria-label="Prévia dos posts"><article class="insta-card" data-post="0" data-slot="0">
+        <div class="insta-top"><img src="assets/logo/cupcake-leque.svg" alt="" width="34" height="34" loading="lazy"><div><strong>dlicias.gourmet</strong><small>Carangola, Petrópolis</small></div><span>···</span></div>
+        <img class="insta-photo" src="assets/fotos-provisorias/leque-post-1.webp" alt="" width="360" height="360" loading="lazy">
+        <div class="insta-bottom"><span aria-hidden="true">♥　♧　➤</span><p>Mesa posta, bolo no meio. Falta só você.</p></div>
+      </article>
+<article class="insta-card" data-post="1" data-slot="1" aria-hidden="true">
+        <div class="insta-top"><img src="assets/logo/cupcake-leque.svg" alt="" width="34" height="34" loading="lazy"><div><strong>dlicias.gourmet</strong><small>Carangola, Petrópolis</small></div><span>···</span></div>
+        <img class="insta-photo" src="assets/fotos-provisorias/leque-post-2.webp" alt="" width="360" height="360" loading="lazy">
+        <div class="insta-bottom"><span aria-hidden="true">♥　♧　➤</span><p>Uma pausa para o café.</p></div>
+      </article>
+<article class="insta-card" data-post="2" data-slot="2" aria-hidden="true">
+        <div class="insta-top"><img src="assets/logo/cupcake-leque.svg" alt="" width="34" height="34" loading="lazy"><div><strong>dlicias.gourmet</strong><small>Carangola, Petrópolis</small></div><span>···</span></div>
+        <img class="insta-photo" src="assets/fotos-provisorias/leque-post-3.webp" alt="" width="360" height="360" loading="lazy">
+        <div class="insta-bottom"><span aria-hidden="true">♥　♧　➤</span><p>Morango na vitrine.</p></div>
+      </article>
+<article class="insta-card" data-post="3" data-slot="3" aria-hidden="true">
+        <div class="insta-top"><img src="assets/logo/cupcake-leque.svg" alt="" width="34" height="34" loading="lazy"><div><strong>dlicias.gourmet</strong><small>Carangola, Petrópolis</small></div><span>···</span></div>
+        <img class="insta-photo" src="assets/fotos-provisorias/leque-post-4.webp" alt="" width="360" height="360" loading="lazy">
+        <div class="insta-bottom"><span aria-hidden="true">♥　♧　➤</span><p>Um cupcake para adoçar o dia.</p></div>
+      </article></div>
+      <div class="arrows insta-arrows"><button type="button" class="prev" data-insta-step="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H4m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" data-insta-step="1" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <p class="sr-only" id="insta-count" aria-live="polite"></p>
+    <button class="insta-toggle" id="insta-toggle" type="button" aria-pressed="false">Pausar rotação</button>
+    <a class="pill yellow" href="https://www.instagram.com/dlicias.gourmet/">@DLICIAS.GOURMET</a>
+  </section>
+
+  <section id="encomendas" class="orders" aria-labelledby="order-title">
+    <div class="orders-type" aria-hidden="true">Hoje tem bolo&nbsp; Hoje tem bolo<br>Hoje tem bolo&nbsp; Hoje tem bolo<br>Hoje tem bolo&nbsp; Hoje tem bolo</div>
+    <div class="order-box"><h2 id="order-title">Faça sua encomenda</h2><p>Escreva o que quer. A conversa segue no WhatsApp.</p>
+      <form id="order-form"><noscript><p>Para preparar a encomenda, ative o JavaScript ou visite nosso <a href="https://www.instagram.com/dlicias.gourmet/">Instagram</a>.</p></noscript><label for="order-message" class="sr-only">O que você quer encomendar?</label><input id="order-message" type="text" required placeholder="O que você quer encomendar?" maxlength="500"><button type="submit" class="pill yellow">Enviar</button></form>
+      <p class="order-status" id="order-status" tabindex="-1" hidden>O WhatsApp da loja ainda não foi cadastrado nesta prévia. Você pode copiar o pedido e <a href="https://www.instagram.com/dlicias.gourmet/">falar com a gente no Instagram</a>. <button type="button" id="copy-order">Copiar pedido</button></p>
+    </div>
+  </section>
+
+  <footer class="footer" id="visitar">
+    <div class="footer-grid container">
+      <div><h2>Passa aqui,<br> senta um pouco</h2><address>Carangola, Petrópolis · RJ<br>Endereço em breve</address></div>
+      <div class="footer-nav">
+        <nav aria-label="Cardápio no rodapé"><a class="category-link" href="#cardapio" data-category="bolos">BOLOS</a><a class="category-link" href="#cardapio" data-category="doces">DOCES</a><a class="category-link" href="#cardapio" data-category="salgados">SALGADOS</a><a class="category-link" href="#cardapio" data-category="cafes">CAFÉ</a></nav>
+        <nav aria-label="D’licias no rodapé"><a href="#casa">A casa</a><a href="#encomendas">Encomendas</a><button type="button" data-dialog="perguntas">Perguntas <span>frequentes</span></button><a href="https://www.instagram.com/dlicias.gourmet/">Fale com a gente</a></nav>
+        <a class="pill" href="#encomendas">Encomendar</a><a class="pill yellow" href="https://www.instagram.com/dlicias.gourmet/">Instagram</a>
+      </div>
+      <img class="footer-logo" src="assets/logo/logo-rodape.svg" alt="D’licias Confeitaria e Cafeteria" width="1140" height="345" loading="lazy">
+      <div class="footer-legal"><small>© 2026 D’licias Gourmet</small><button type="button" data-dialog="privacidade">Política de privacidade</button><small>Feito por Canedo</small></div>
+    </div>
+  </footer>
+</main>
+
+<dialog id="menu" class="mobile-menu" aria-label="Menu">
+  <div class="menu-top"><a href="#inicio"><img class="brand-img light" src="assets/logo/logo-menu.svg" alt="D’licias Confeitaria e Cafeteria" width="300" height="92"></a><button type="button" data-close aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <nav aria-label="Navegação móvel"><a class="category-link" href="#cardapio" data-category="bolos">Bolos</a><a class="category-link" href="#cardapio" data-category="doces">Doces</a><a class="category-link" href="#cardapio" data-category="salgados">Salgados</a><a class="category-link" href="#cardapio" data-category="cafes">Café</a><a href="#casa">A casa</a></nav>
+  <p>Carangola, Petrópolis · RJ<br><a href="https://www.instagram.com/dlicias.gourmet/">@dlicias.gourmet</a></p>
+  <a class="pill" href="#encomendas">Encomendar</a>
+</dialog>
+<dialog id="busca" class="small-dialog" aria-labelledby="search-title">
+  <button type="button" class="dialog-close" data-close aria-label="Fechar busca"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="search-title">Buscar na vitrine</h2><label for="search-input" class="sr-only">Nome do produto</label><input type="search" id="search-input" placeholder="Ex.: bolo de morango" autofocus>
+  <ul id="search-results"></ul>
+</dialog>
+<dialog id="sacola" class="small-dialog" aria-labelledby="bag-title">
+  <button type="button" class="dialog-close" data-close aria-label="Fechar sacola"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="bag-title">Sua sacola</h2><p id="bag-empty">Sua sacola está vazia.</p><ul id="bag-items"></ul>
+  <button type="button" class="pill" id="bag-order" hidden>Preparar encomenda</button>
+</dialog>
+<dialog id="perguntas" class="small-dialog" aria-labelledby="faq-title">
+  <button type="button" class="dialog-close" data-close aria-label="Fechar perguntas"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="faq-title">Perguntas frequentes</h2><p>Para saber mais sobre produtos e encomendas, <a href="https://www.instagram.com/dlicias.gourmet/">fale com a gente pelo Instagram</a>.</p>
+</dialog>
+<dialog id="privacidade" class="small-dialog" aria-labelledby="privacy-title">
+  <button type="button" class="dialog-close" data-close aria-label="Fechar política de privacidade"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h2 id="privacy-title">Política de privacidade</h2><p>A política definitiva será incluída quando o site sair da fase de prévia. Os dados que você digita na encomenda ficam nesta página.</p>
+</dialog>
+<div class="sr-only" id="notice" role="status"></div>
+</body>
+</html>
