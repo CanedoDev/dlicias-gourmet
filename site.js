@@ -194,6 +194,11 @@ const bagCount = select("#bag-count");
 const bagItems = select("#bag-items");
 const bagOrder = select("#bag-order");
 const orderInput = select("#order-message");
+function updateOrderPlaceholder() {
+  orderInput.placeholder = mobile.matches ? "O que você quer?" : "O que você quer encomendar?";
+}
+mobile.addEventListener("change", updateOrderPlaceholder);
+updateOrderPlaceholder();
 const products = selectAll(".product");
 function renderBag() {
   const count = [...bag.values()].reduce((sum, item) => sum + item.quantity, 0);
